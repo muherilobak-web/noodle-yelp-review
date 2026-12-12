@@ -1,7 +1,12 @@
-# A midnight packet files its one-star complaint and goes back to the pantry dark.
+# A noodle packet files its one-star review of a 2 a.m. life choice.
 import os
+import stat
 
-REVIEW = "★☆☆☆☆ Would not return: he only wants me at 2:17 a.m., never in daylight — tonight he ate me over the sink, then buried my wrapper under banana peels so morning-him wouldn't know we met."
+REVIEW = (
+    "★☆☆☆☆ 2:13 a.m.: I watched him, still in his work shirt, set three "
+    "alarms for 7 and call it 'getting serious about mornings' — then he "
+    "boiled me while googling 'why am I always tired.'"
+)
 
 
 def main():
@@ -10,7 +15,7 @@ def main():
     entry_path = os.path.join(output_dir, "entry.txt")
     with open(entry_path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(REVIEW + "\n")
-    os.chmod(entry_path, 0o644)
+    os.chmod(entry_path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
 
 
 if __name__ == "__main__":
